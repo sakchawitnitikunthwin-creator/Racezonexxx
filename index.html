@@ -814,7 +814,7 @@ kbd{font:600 12px/1 var(--f-d);padding:5px 7px;border:1px solid var(--line2);bor
     <nav class="foot-l" aria-label="ลิงก์อื่น"><h3>ไปต่อ</h3><ul><li><a href="#top">หน้าแรก</a></li><li><a href="guide.html">คู่มือผู้เล่น</a></li><li><a href="https://discord.gg/XgPuh4YzU" target="_blank" rel="noopener">Discord ทางการ</a></li><li><button type="button" data-search>ค้นหากฎ</button></li></ul></nav>
     <span class="m m-front" aria-hidden="true"></span>
   </div>
-  <div class="foot-bar"><span>RACE ZONE PROJECT</span><span>ไอคอนจาก <a href="https://fontawesome.com" target="_blank" rel="noopener">Font Awesome Free</a> (CC BY 4.0)</span></div>
+  <div class="foot-bar"><span>RACE ZONE PROJECT · Made by JIKZHUB STUDIO</span><span>ไอคอนจาก <a href="https://fontawesome.com" target="_blank" rel="noopener">Font Awesome Free</a> (CC BY 4.0)</span></div>
 </footer>
 
 <div class="so" id="so" role="dialog" aria-modal="true" aria-label="ค้นหากฎ">
@@ -1065,6 +1065,8 @@ function route() {
 addEventListener('hashchange', route);
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a || a.dataset.link) return; const h = a.getAttribute('href'); if (h === location.hash || (h === '#top' && !location.hash)) { e.preventDefault(); route(); } });
 $('#startBtn').addEventListener('click', () => sfx.rev());
+document.addEventListener('click', e => { const g = e.target.closest('a[href="guide.html"]'); if (!g || reduce || e.ctrlKey || e.metaKey) return; e.preventDefault(); sfx.whoosh(); wipe.classList.remove('run'); void wipe.offsetWidth; wipe.classList.add('run'); setTimeout(() => { location.href = g.href; }, 380); });
+addEventListener('pageshow', e => { if (e.persisted) wipe.classList.remove('run'); });
 // first paint: no wipe
 (function first() { let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
   const el = h && document.getElementById(h), p = el && (el.classList.contains('panel') ? el : el.closest('.panel'));
